@@ -26,7 +26,7 @@ export default function AnomalyPatternLog({ insights, loading }) {
           {!loading && <div className="text-center text-xs font-semibold text-muted">No insights yet</div>}
         </div>
       ) : (
-        <ul className="flex flex-1 min-h-0 flex-col justify-start space-y-2 overflow-y-auto pr-1">
+        <ul className="flex min-h-0 flex-1 flex-col justify-start space-y-2 overflow-y-auto pr-1">
           {insights.map((it, i) => {
             const s = LEVEL[it.level] || LEVEL.tip;
             return (
@@ -39,10 +39,10 @@ export default function AnomalyPatternLog({ insights, loading }) {
                     <s.Icon size={15} className={s.text} />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="text-xs font-bold text-fg leading-tight">
+                    <div className="break-words text-xs font-bold leading-tight text-fg">
                       {it.title}
                     </div>
-                    <p className="mt-0.5 text-[11px] font-medium leading-snug text-muted line-clamp-2">
+                    <p className="mt-0.5 text-[11px] font-medium leading-snug text-muted lg:line-clamp-2">
                       {it.text}
                     </p>
                   </div>

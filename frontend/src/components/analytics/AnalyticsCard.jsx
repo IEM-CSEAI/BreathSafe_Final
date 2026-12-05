@@ -1,22 +1,23 @@
 export default function AnalyticsCard({ title, subtitle, right, children, className = "" }) {
   return (
     <section
-      className={`flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-border bg-surface p-3 shadow-xs ${className}`}
+      className={`flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-surface p-3 shadow-xs ${className}`}
     >
-      <header className="mb-1.5 flex shrink-0 items-center justify-between gap-2 border-b border-border/40 pb-1.5">
-        <div className="min-w-0">
-          <h2 className="truncate text-xs font-bold uppercase tracking-wider text-fg">
+      {/* Header wraps on narrow screens so the title never gets squashed by the legend/badge */}
+      <header className="mb-1.5 flex shrink-0 flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-border/40 pb-1.5">
+        <div className="min-w-0 max-w-full">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-fg sm:truncate">
             {title}
           </h2>
           {subtitle && (
-            <p className="truncate text-[11px] font-medium text-muted">
+            <p className="text-[11px] font-medium leading-snug text-muted sm:truncate">
               {subtitle}
             </p>
           )}
         </div>
         {right && <div className="shrink-0">{right}</div>}
       </header>
-      <div className="flex flex-1 min-h-0 flex-col overflow-hidden">
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
         {children}
       </div>
     </section>

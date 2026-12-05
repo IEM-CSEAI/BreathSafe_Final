@@ -1,9 +1,35 @@
+import { GraduationCap, Code2 } from "lucide-react";
+
+// ---- Edit these two lines ------------------------------------------------
+const DEVELOPERS = "Pranabesh Basu, Pritam Karak, Rajbir Dey, Parthib Ranjan Sarbajana, Pousali Kundu";          // e.g. "Rahul Sharma, Priya Das & Team"
+const INSTITUTION = "Institute of Engineering and Management, Kolkata"; // optional, set to "" to hide
+// --------------------------------------------------------------------------
+
 export default function Footer() {
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="border-t border-border">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2 text-[11px] tracking-wider text-muted lg:h-9 lg:flex-nowrap lg:py-0">
-        <span>BreathSafe · Airborne Disease Detection System · Research Prototype</span>
-        <span>PM2.5 · PM10 · TEMP · HUM · CO₂ · VOC · H2S · AQI · EXP</span>
+    <footer className="border-t border-border bg-surface/60">
+      <div className="w-full px-3 py-3 sm:px-5 lg:px-8 2xl:px-12">
+
+        {/* bottom row: copyright + credits */}
+        <div className="flex flex-col items-center justify-between gap-1.5 text-center text-[11px] text-muted md:flex-row md:text-left">
+          <span className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5">
+            <span>© {year} BreatheSafe. All rights reserved.</span>
+            <span className="hidden text-border md:inline">|</span>
+            <span className="inline-flex items-center gap-1 font-semibold text-fg">
+              <GraduationCap size={13} className="text-accent" />
+              Dept. of CSE (AI) and CSE (AI &amp; ML)
+              {INSTITUTION && <span className="font-medium text-muted">· {INSTITUTION}</span>}
+            </span>
+          </span>
+
+          <span className="inline-flex items-center gap-1">
+            <Code2 size={13} className="text-accent" />
+            Designed &amp; developed by{" "}
+            <span className="font-semibold text-fg">{DEVELOPERS}</span>
+          </span>
+        </div>
       </div>
     </footer>
   );

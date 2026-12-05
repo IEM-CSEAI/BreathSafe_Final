@@ -9,10 +9,12 @@ import AnomalyPatternLog from "../components/analytics/AnomalyPatternLog";
 import ReportView from "../components/analytics/ReportView";
 
 // Fades a widget in; i = position in the sequence.
-function Slot({ i, children }) {
+// On phones/tablets each slot gets its own minimum height (the grid is a single
+// scrolling column); from lg up the slots share the viewport-height grid.
+function Slot({ i, className = "", children }) {
   return (
     <div
-      className="reveal flex min-h-0 flex-col [&>*]:min-h-0 [&>*]:flex-1"
+      className={`reveal flex min-h-0 min-w-0 flex-col [&>*]:min-h-0 [&>*]:flex-1 ${className}`}
       style={{ "--i": i }}
     >
       {children}
@@ -43,7 +45,7 @@ export default function Analytics() {
   }, [printing]);
 
   return (
-    <div className="flex flex-col gap-3 lg:h-[calc(100dvh-7.5rem)] lg:min-h-[560px]">
+    <div className="flex min-w-0 flex-col gap-3 lg:h-[calc(100dvh-7.5rem)] lg:min-h-[560px]">
       <AnalyticsHeader
         range={range}
         onChange={setRange}
@@ -53,14 +55,14 @@ export default function Analytics() {
       />
 
       {a.error && !d && (
-        <div className="rounded-lg border border-danger bg-danger/10 px-4 py-2 text-sm text-danger">
+        <div className="rounded-lg border border-danger bg-danger/10 px-3 py-2 text-xs text-danger sm:px-4 sm:text-sm">
           Could not load analytics. Check that the backend is running
           {range.preset === "custom" ? " and that the date range is valid" : ""}.
         </div>
       )}
 
-      <div className="grid gap-3 lg:min-h-0 lg:flex-1 lg:grid-cols-2 lg:grid-rows-2">
-        <Slot i={0}>
+      <div className="grid grid-cols-1 gap-3 lg:min-h-0 lg:flex-1 lg:grid-cols-2 lg:grid-rows-2">
+        <Slot i={0} className="min-h-[320px] sm:min-h-[360px] lg:min-h-0">
           <RiskCorrelationChart
             points={d?.points}
             events={d?.events}
@@ -68,13 +70,13 @@ export default function Analytics() {
             error={a.error}
           />
         </Slot>
-        <Slot i={1}>
+        <Slot i={1} className="lg:min-h-0">
           <VentilationGauge ventilation={d?.ventilation} dose={d?.dose} loading={a.loading} />
         </Slot>
-        <Slot i={2}>
+        <Slot i={2} className="min-h-[340px] sm:min-h-[360px] lg:min-h-0">
           <WeeklyExposureHeatmap data={h.data} loading={h.loading} error={h.error} />
         </Slot>
-        <Slot i={3}>
+        <Slot i={3} className="max-h-[420px] lg:max-h-none">
           <AnomalyPatternLog insights={d?.insights} loading={a.loading} />
         </Slot>
       </div>

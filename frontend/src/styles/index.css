@@ -8,6 +8,13 @@ body,
   min-height: 100%;
 }
 
+/* Fluid UI scale: 16px up to 1280px wide, then grows smoothly with the screen
+   (about 19px at 1920px, 22px at 2560px, capped at 28px). Tailwind sizes are
+   rem-based, so cards, text and spacing all scale together. */
+html {
+  font-size: clamp(16px, calc(16px + (100vw - 1280px) * 0.005), 28px);
+}
+
 body {
   background-color: rgb(var(--bg));
   color: rgb(var(--text));
@@ -106,24 +113,26 @@ html:not(.dark) .tint-card {
 
 /* ---------- navbar ---------- */
 .nav-shell {
-  background: rgb(var(--nav-bg));
+  background-color: rgb(var(--nav-bg));
+  background-image: var(--nav-bg-image, none);   /* sky-blue gradient in light mode */
   border-bottom: 1px solid rgb(var(--nav-border));
 }
 :where(html:not(.dark)) .nav-shell {
-  box-shadow: 0 2px 10px rgb(37 99 235 / 0.25);
+  box-shadow: 0 2px 10px rgb(59 130 246 / 0.3);
 }
 
 .nav-logo { color: rgb(var(--nav-fg)); }
 .nav-logo-dot { color: rgb(var(--nav-dot)); }
 
 .nav-link {
-  color: rgb(var(--nav-muted));
+  color: rgb(var(--nav-muted));                  /* #E0F2FE in light mode */
   border: 1px solid transparent;
 }
 .nav-link:hover { color: rgb(var(--nav-fg)); }
 .nav-link-active {
   color: rgb(var(--nav-fg));
-  background: rgb(255 255 255 / 0.2);
+  background: var(--nav-pill-bg, rgb(255 255 255 / 0.22));
+  border-color: var(--nav-pill-border, rgb(255 255 255 / 0.3));
   font-weight: 500;
 }
 .dark .nav-link-active {
@@ -132,7 +141,7 @@ html:not(.dark) .tint-card {
   border-color: rgb(16 185 129 / 0.4);
 }
 
-.nav-status { color: rgb(var(--nav-muted)); }
+.nav-status { color: rgb(var(--nav-sub, var(--nav-muted))); }   /* #DBEAFE in light mode */
 
 .nav-btn {
   border: 1px solid rgb(var(--nav-border));
@@ -144,11 +153,11 @@ html:not(.dark) .tint-card {
   color: rgb(var(--nav-accent));
 }
 :where(html:not(.dark)) .nav-btn {
-  background: rgb(255 255 255 / 0.12);
-  border-color: rgb(255 255 255 / 0.28);
+  background: rgb(255 255 255 / 0.22);
+  border-color: rgb(255 255 255 / 0.3);
 }
 :where(html:not(.dark)) .nav-btn:hover {
-  background: rgb(255 255 255 / 0.22);
+  background: rgb(255 255 255 / 0.32);
 }
 
 /* ---------- page slide + rotation progress ---------- */
@@ -224,4 +233,24 @@ html:not(.dark) .tint-card {
   opacity: 0.55;
   filter: saturate(0.35);
   transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+/* ---------- college header bar (thin, full-width strip above the navbar) ---------- */
+/* Dark navy in BOTH light and dark mode. Colours come from theme.css:
+   --college-bg #0B192C, --college-fg #FFFFFF, --college-border #1E293B */
+.college-bar{
+  background:var(--college-bg, #0B192C);
+  color:var(--college-fg, #FFFFFF);
+  border-bottom:1px solid var(--college-border, #1E293B);
+}
+.college-inner{padding-top:.3rem;padding-bottom:.3rem}
+.college-logo{display:flex;align-items:center;justify-content:center;height:1.9rem;padding:.1rem .4rem;background:#fff;border-radius:.4rem;
+  box-shadow:0 .15rem .45rem rgb(0 0 0 / .35)}
+.college-logo img{height:100%;width:auto;max-width:4.5rem;object-fit:contain;display:block}
+.college-name{container-type:inline-size;color:var(--college-fg, #FFFFFF)}
+.college-name span{display:block;font-weight:700;letter-spacing:.005em;font-size:.7rem;line-height:1.25}
+@media (min-width:640px){.college-name span{font-size:.82rem}}
+@media (min-width:1024px){
+  .college-logo{height:2.1rem}
+  .college-name span{white-space:nowrap;font-size:clamp(.75rem,1.6cqw,1rem)}
 }
