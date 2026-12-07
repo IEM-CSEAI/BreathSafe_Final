@@ -70,10 +70,12 @@ export default function WeeklyExposureHeatmap({ data, loading, error }) {
     );
   } else {
     body = (
-      <div className="flex flex-1 min-h-0 flex-col justify-between gap-1.5">
-        {/* Heatmap Matrix: Flexibly fills available space without vertical scroll */}
+      <div className="flex min-h-0 flex-1 flex-col justify-between gap-1.5">
+        {/* Matrix: fills the card on desktop; on small screens it keeps a readable
+            minimum size and scrolls sideways instead of squashing the cells. */}
+        <div className="min-h-0 flex-1 overflow-x-auto overflow-y-hidden pb-1">
         <div
-          className="grid flex-1 min-h-0 gap-1 overflow-hidden"
+          className="grid h-full min-h-[230px] min-w-[480px] gap-1"
           style={{
             gridTemplateColumns: `30px repeat(${grid.hours.length}, minmax(0, 1fr))`,
             gridTemplateRows: `16px repeat(${grid.rows.length}, minmax(0, 1fr))`,
@@ -115,17 +117,18 @@ export default function WeeklyExposureHeatmap({ data, loading, error }) {
                       cell.demo ? "opacity-75" : ""
                     }`}
                   >
-                    <span className="hidden 2xl:inline">{Math.round(cell.risk)}</span>
+                    <span className="inline lg:hidden 2xl:inline">{Math.round(cell.risk)}</span>
                   </div>
                 );
               })}
             </div>
           ))}
         </div>
+        </div>
 
         {/* Legend cleanly anchored at card bottom without touching the footer */}
-        <div className="flex shrink-0 flex-wrap items-center justify-between border-t border-border/40 pt-1.5">
-          <div className="flex items-center gap-3">
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-border/40 pt-1.5">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <Swatch cls="bg-ok/30" text="Low (<40%)" />
             <Swatch cls="bg-warn/40" text="Mod (40-70%)" />
             <Swatch cls="bg-danger" text="High (≥70%)" />

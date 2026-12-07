@@ -45,10 +45,10 @@ export default function Navbar() {
 
   return (
     <header className="nav-shell sticky top-0 z-40">
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-3 sm:px-4">
+      <div className="flex h-14 w-full items-center justify-between px-3 sm:px-5 lg:px-8 2xl:px-12">
         <div className="flex items-center gap-3 sm:gap-6">
           <div className="nav-logo font-display text-xl font-extrabold tracking-tight sm:text-2xl">
-            BreathSafe<span className="nav-logo-dot">.</span>
+            BreatheSafe<span className="nav-logo-dot">.</span>
           </div>
           <nav className="flex items-center gap-1">
             <NavLink to="/" end className={linkClass}>

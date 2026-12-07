@@ -25,16 +25,27 @@
   --gauge-from: 219 234 254;
   --gauge-to: 147 197 253;
 
-  /* navbar: solid medium blue, white text */
-  --nav-bg: 37 99 235;
-  --nav-fg: 255 255 255;
-  --nav-muted: 226 238 255;
-  --nav-border: 29 78 216;
+  /* navbar: lighter sky blue (#3B82F6 -> #4F94F8), white text */
+  --nav-bg: 59 130 246;                                  /* #3B82F6 */
+  --nav-bg-image: linear-gradient(90deg, #3B82F6, #4F94F8);
+  --nav-fg: 255 255 255;                                 /* brand + active text */
+  --nav-muted: 224 242 254;                              /* #E0F2FE inactive links */
+  --nav-sub: 219 234 254;                                /* #DBEAFE "Updated ..." text */
+  --nav-border: 96 165 250;
   --nav-accent: 255 255 255;
   --nav-dot: 191 219 254;
   --nav-ok: 74 222 128;
   --nav-warn: 251 191 36;
   --nav-danger: 252 165 165;
+
+  /* active pill + action buttons */
+  --nav-pill-bg: rgb(255 255 255 / 0.22);
+  --nav-pill-border: rgb(255 255 255 / 0.3);
+
+  /* top institute bar (same in light and dark) */
+  --college-bg: #0B192C;
+  --college-fg: #FFFFFF;
+  --college-border: #1E293B;
 }
 
 .dark {
@@ -54,8 +65,10 @@
 
   /* navbar: deep charcoal, emerald active pill */
   --nav-bg: 11 15 25;
+  --nav-bg-image: none;
   --nav-fg: 230 237 243;
   --nav-muted: 148 163 184;
+  --nav-sub: 148 163 184;
   --nav-border: 30 41 59;
   --nav-accent: 52 211 153;
   --nav-dot: 0 230 118;

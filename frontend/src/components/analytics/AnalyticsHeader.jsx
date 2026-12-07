@@ -5,7 +5,7 @@ const PRESETS = [
   { id: "24h", label: "Last 24h" },
   { id: "7d", label: "7 Days" },
   { id: "30d", label: "30 Days" },
-  { id: "custom", label: "Custom Range" },
+  { id: "custom", label: "Custom" },
 ];
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -13,7 +13,7 @@ const toInput = (d) =>
   `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 
 const inputCls =
-  "rounded-lg border border-border bg-surface px-2 py-1 font-mono text-xs text-fg focus:border-accent focus:outline-none";
+  "min-w-0 flex-1 rounded-lg border border-border bg-surface px-2 py-1 font-mono text-xs text-fg focus:border-accent focus:outline-none sm:flex-none";
 
 function ExportMenu({ canExport, onPdf, onCsv }) {
   const [open, setOpen] = useState(false);
@@ -35,7 +35,7 @@ function ExportMenu({ canExport, onPdf, onCsv }) {
     "flex w-full items-start gap-2.5 rounded-lg px-3 py-2 text-left transition hover:bg-accent/10";
 
   return (
-    <div className="relative" ref={ref}>
+    <div className="relative ml-auto sm:ml-0" ref={ref}>
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
@@ -50,7 +50,7 @@ function ExportMenu({ canExport, onPdf, onCsv }) {
       {open && (
         <div
           role="menu"
-          className="absolute right-0 top-full z-30 mt-1.5 w-64 rounded-xl border border-border bg-surface p-1 shadow-xl"
+          className="absolute right-0 top-full z-30 mt-1.5 w-64 max-w-[calc(100vw-2rem)] rounded-xl border border-border bg-surface p-1 shadow-xl"
         >
           <button
             role="menuitem"
@@ -104,14 +104,14 @@ export default function AnalyticsHeader({ range, onChange, onExportPdf, onExport
   };
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-      <div className="text-xs font-bold uppercase tracking-[0.2em] text-muted">
+    <div className="flex flex-col gap-2 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between lg:gap-x-4">
+      <div className="text-[11px] font-bold uppercase leading-snug tracking-[0.12em] text-muted sm:text-xs sm:tracking-[0.2em]">
         Airborne Disease Analytics &amp; Clinical Insights
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex min-w-0 flex-wrap items-center gap-2">
         {range.preset === "custom" && (
-          <div className="flex items-center gap-1.5">
+          <div className="flex w-full items-center gap-1.5 sm:w-auto">
             <input
               type="datetime-local"
               value={range.start}
@@ -132,13 +132,13 @@ export default function AnalyticsHeader({ range, onChange, onExportPdf, onExport
           </div>
         )}
 
-        <div className="flex gap-1">
+        <div className="grid w-full grid-cols-4 gap-1 sm:flex sm:w-auto">
           {PRESETS.map((p) => (
             <button
               key={p.id}
               type="button"
               onClick={() => pick(p.id)}
-              className={`rounded-lg px-3 py-1.5 text-xs transition ${
+              className={`whitespace-nowrap rounded-lg px-1.5 py-1.5 text-[11px] transition sm:px-3 sm:text-xs ${
                 range.preset === p.id
                   ? "bg-accent font-semibold text-white dark:text-bg"
                   : "border border-border text-muted hover:text-fg"

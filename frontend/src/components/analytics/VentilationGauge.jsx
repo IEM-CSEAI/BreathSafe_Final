@@ -74,14 +74,14 @@ export default function VentilationGauge({ ventilation, dose, loading }) {
       title="Ventilation efficiency & exposure"
       subtitle={`Target ≥ ${ventilation.target.toFixed(1)} ACH · from CO₂ decay`}
     >
-      <div className="grid flex-1 min-h-0 grid-cols-2 gap-3 items-center">
+      <div className="grid min-h-0 flex-1 grid-cols-1 items-center gap-3 sm:grid-cols-2">
         {/* Left: ACH Gauge */}
         <div className="flex flex-col items-center justify-center text-center">
           <AchGauge value={ventilation.ach} target={ventilation.target} color={st.color} />
-          <span className={`mt-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold tracking-wide ${st.pill}`}>
+          <span className={`mt-1 max-w-full rounded-full border px-2.5 py-0.5 text-center text-[10px] font-bold tracking-wide ${st.pill}`}>
             {label}
           </span>
-          <p className="mt-1 line-clamp-2 text-[10px] font-medium text-muted">
+          <p className="mt-1 text-[10px] font-medium text-muted lg:line-clamp-2">
             {ventilation.ach != null
               ? `CO₂ ${ventilation.co2_start.toFixed(0)}→${ventilation.co2_end.toFixed(0)} ppm over ${ventilation.duration_min.toFixed(0)}m.`
               : "Calculates during 8m+ continuous CO₂ decay."}
@@ -89,7 +89,7 @@ export default function VentilationGauge({ ventilation, dose, loading }) {
         </div>
 
         {/* Right: Dose Tracker */}
-        <div className="flex flex-col justify-center border-l border-border/40 pl-3">
+        <div className="flex flex-col justify-center border-t border-border/40 pt-3 sm:border-l sm:border-t-0 sm:pl-3 sm:pt-0">
           <div className="text-[10px] font-bold uppercase tracking-wider text-muted">
             CO₂ Exposure · 8h Shift
           </div>
@@ -108,7 +108,7 @@ export default function VentilationGauge({ ventilation, dose, loading }) {
             {dose.percent.toFixed(1)}% of shift budget
           </div>
 
-          <div className="mt-1 h-8 w-full">
+          <div className="mt-1 h-10 w-full sm:h-8">
             <Sparkline values={dose.series.map((s) => s.value)} color="info" />
           </div>
         </div>

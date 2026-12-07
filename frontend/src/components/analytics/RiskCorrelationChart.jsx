@@ -4,6 +4,7 @@ import {
   ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
 import AnalyticsCard from "./AnalyticsCard";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
 
 const COLOR = {
   co2: "rgb(var(--danger))",
@@ -17,22 +18,26 @@ const EVENT = {
   ventilation: { color: "rgb(var(--ok))",     short: "Ventilation" },
 };
 
-const tick = (fill) => ({ fill, fontSize: 10, fontWeight: 600, fontFamily: "JetBrains Mono, monospace" });
+const tick = (fill, size = 10) => ({ fill, fontSize: size, fontWeight: 600, fontFamily: "JetBrains Mono, monospace" });
 
 function Tip({ active, payload }) {
   if (!active || !payload?.length) return null;
   const p = payload[0].payload;
   return (
-    <div className="rounded-lg border border-border bg-surface px-2.5 py-1.5 text-xs shadow-xl">
+    <div className="max-w-[240px] rounded-lg border border-border bg-surface px-2.5 py-1.5 text-xs shadow-xl">
       <div className="font-bold text-muted">{new Date(p.ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</div>
-      <div className="font-mono font-bold text-fg">CO₂: {p.co2.toFixed(0)} ppm · PM2.5: {p.pm25.toFixed(1)} · Risk: {p.risk.toFixed(1)}%</div>
+      <div className="font-mono font-bold leading-snug text-fg">
+        <div>CO₂: {p.co2.toFixed(0)} ppm</div>
+        <div>PM2.5: {p.pm25.toFixed(1)} µg/m³</div>
+        <div>Risk: {p.risk.toFixed(1)}%</div>
+      </div>
     </div>
   );
 }
 
 function Legend() {
   return (
-    <div className="flex items-center gap-3 text-[11px] font-bold text-muted">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] font-bold text-muted">
       <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full" style={{ background: COLOR.co2 }} />CO₂</span>
       <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full" style={{ background: COLOR.pm }} />PM2.5</span>
       <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full" style={{ background: COLOR.risk }} />Risk %</span>
@@ -41,6 +46,7 @@ function Legend() {
 }
 
 export default function RiskCorrelationChart({ points = [], events = [], loading, error }) {
+  const narrow = useMediaQuery("(max-width: 639px)");
   const data = useMemo(() => points.map((p) => ({ ...p, ts: Date.parse(p.t) })), [points]);
   const first = data[0]?.ts;
   const last = data[data.length - 1]?.ts;
@@ -68,10 +74,10 @@ export default function RiskCorrelationChart({ points = [], events = [], loading
     );
   } else {
     body = (
-      <div className="relative flex-1 min-h-0 w-full">
+      <div className="relative min-h-[240px] w-full flex-1">
         <div className="absolute inset-0">
           <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart data={data} margin={{ top: 12, right: 0, left: 0, bottom: 0 }}>
+            <ComposedChart data={data} margin={{ top: 12, right: narrow ? 4 : 0, left: 0, bottom: 0 }}>
               <defs>
                 <linearGradient id="an-pm" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" style={{ stopColor: COLOR.pm, stopOpacity: 0.35 }} />
@@ -85,12 +91,12 @@ export default function RiskCorrelationChart({ points = [], events = [], loading
 
               <CartesianGrid stroke="rgb(var(--border))" strokeDasharray="3 3" opacity={0.5} />
               <XAxis dataKey="ts" type="number" scale="time" domain={["dataMin", "dataMax"]}
-                     tickFormatter={fmt} tick={tick("rgb(var(--muted))")} stroke="rgb(var(--border))" minTickGap={45} />
+                     tickFormatter={fmt} tick={tick("rgb(var(--muted))", narrow ? 9 : 10)} stroke="rgb(var(--border))" minTickGap={narrow ? 36 : 45} />
               <YAxis yAxisId="co2" domain={[400, (max) => Math.max(1200, Math.ceil(max / 200) * 200)]}
-                     tick={tick(COLOR.co2)} stroke="rgb(var(--border))" width={40} />
+                     tick={tick(COLOR.co2, narrow ? 9 : 10)} stroke="rgb(var(--border))" width={narrow ? 34 : 40} />
               <YAxis yAxisId="risk" orientation="right" domain={[0, 100]}
-                     tickFormatter={(v) => `${v}%`} tick={tick(COLOR.risk)} stroke="rgb(var(--border))" width={36} />
-              <YAxis yAxisId="pm" orientation="right" domain={[0, (max) => Math.max(40, Math.ceil(max / 10) * 10)]}
+                     tickFormatter={(v) => `${v}%`} tick={tick(COLOR.risk, narrow ? 9 : 10)} stroke="rgb(var(--border))" width={narrow ? 32 : 36} />
+              <YAxis yAxisId="pm" orientation="right" hide={narrow} domain={[0, (max) => Math.max(40, Math.ceil(max / 10) * 10)]}
                      tick={tick(COLOR.pm)} stroke="rgb(var(--border))" width={32} />
 
               <Tooltip content={<Tip />} />
@@ -106,7 +112,7 @@ export default function RiskCorrelationChart({ points = [], events = [], loading
                   x={e.ts}
                   stroke={EVENT[e.kind].color}
                   strokeDasharray="3 3"
-                  label={{ value: EVENT[e.kind].short, position: "top", fill: EVENT[e.kind].color, fontSize: 10, fontWeight: 700 }}
+                  label={{ value: EVENT[e.kind].short, position: "top", fill: EVENT[e.kind].color, fontSize: narrow ? 9 : 10, fontWeight: 700 }}
                 />
               ))}
             </ComposedChart>
